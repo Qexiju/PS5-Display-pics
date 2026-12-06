@@ -1,0 +1,65 @@
+/*
+  PS5 Black / Red accent edit for Gamepad Viewer
+  Load on top of the built-in PS5 skin with editcss=.
+  Keeps the original controller artwork, center logo, button layout and input states.
+  Static styling only: no animation.
+*/
+
+/* Keep the original dark PS5 body and give its existing edges a red accent. */
+.edit .controller,
+.edit .controller.ps5 {
+  filter: drop-shadow(0 0 2px rgba(255, 25, 45, .22));
+}
+
+/* Red edge accents on the existing controller silhouette. */
+.edit .controller:before,
+.edit .controller:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  width: 15%;
+  height: 34%;
+  top: 48%;
+  border-top: 3px solid rgba(255, 28, 48, .95);
+  border-bottom: 2px solid rgba(255, 28, 48, .75);
+  filter: drop-shadow(0 0 5px rgba(255, 0, 25, .9));
+  opacity: .9;
+}
+.edit .controller:before {
+  left: 3%;
+  transform: skewY(-34deg) rotate(-8deg);
+  border-left: 2px solid rgba(255, 28, 48, .8);
+}
+.edit .controller:after {
+  right: 3%;
+  transform: skewY(34deg) rotate(8deg);
+  border-right: 2px solid rgba(255, 28, 48, .8);
+}
+
+/* Red rings around the two analog sticks; retain their movement and state. */
+.edit .stick,
+.edit .sticks .stick {
+  border: 2px solid rgba(255, 30, 48, .95) !important;
+  box-shadow:
+    0 0 5px rgba(255, 0, 25, .85),
+    inset 0 0 5px rgba(255, 0, 25, .28) !important;
+}
+
+/* Subtle red feedback for pressed controls, without changing their positions. */
+.edit .button.pressed,
+.edit .trigger.pressed,
+.edit .bumper.pressed,
+.edit .dpad .pressed {
+  box-shadow:
+    0 0 7px rgba(255, 20, 40, .9),
+    inset 0 0 5px rgba(255, 20, 40, .35) !important;
+}
+
+/* No transitions or animation: all effects are static. */
+.edit *,
+.edit *:before,
+.edit *:after {
+  transition: none !important;
+  animation: none !important;
+}
