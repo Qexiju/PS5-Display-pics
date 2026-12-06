@@ -1,98 +1,102 @@
-/* Custom PS5 DualSense skin — black / red dragon theme */
+/* DualSense 5 black / red dragon skin for Gamepad Viewer.
+   Base geometry and live button mapping: gbdlin/ds5-overlay (DualSense 5). */
+@import url("https://gbdlin.github.io/ds5-overlay/layouts/starlight-blue.css");
+
+:root {
+  --face-button-color: #17191e;
+  --face-button-color-pressed: #ff263f;
+  --face-button-text-color: #f0f0f0;
+  --misc-button-color: #17191e;
+  --misc-button-color-pressed: #ff263f;
+}
+
+/* The underlying layout is the DualSense 5 silhouette (749 × 625).
+   Darken the shell and add the red detailing without changing its shape. */
 .controller.ds4 {
-  background: url("https://i.imgur.com/wYovYDn.png") center top / 1050px 850px no-repeat !important;
-  width: 1050px !important;
-  height: 850px !important;
+  position: relative;
+  background-color: #090a0d;
+  background-blend-mode: multiply;
+  filter: drop-shadow(0 5px 12px rgba(0,0,0,.42));
+}
+
+/* Red blade stripes on the two DualSense grips. */
+.controller.ds4::before,
+.controller.ds4::after {
+  content: "";
   position: absolute;
-  filter: drop-shadow(0 0 3px rgba(255, 18, 38, .22));
+  z-index: 4;
+  top: 245px;
+  width: 150px;
+  height: 300px;
+  pointer-events: none;
+  opacity: .98;
+  background:
+    linear-gradient(132deg,
+      transparent 0 42%,
+      rgba(92,0,13,.9) 43%,
+      #9c001c 46%,
+      #ff233d 49%,
+      #ff6674 50%,
+      #b40020 52%,
+      transparent 56% 100%);
+  filter: drop-shadow(0 0 5px rgba(255,0,35,.85));
+  clip-path: polygon(0 100%, 12% 72%, 56% 0, 100% 0, 59% 68%, 34% 100%);
 }
-.ds4.disconnected {
-  background: url("https://i.imgur.com/wYovYDn.png") center top / 1050px 850px no-repeat !important;
-  width: 1050px !important;
-  height: 850px !important;
+.controller.ds4::before { left: 18px; }
+.controller.ds4::after { right: 18px; transform: scaleX(-1); }
+
+/* Slim red detailing around the touchpad. */
+.ds4 .touchpad {
+  box-shadow: inset 0 0 0 1px rgba(255,35,60,.75),
+              0 0 10px rgba(255,0,35,.22);
+  position: absolute;
 }
-.ds4.disconnected div { display: none; }
-
-/* PS5 trigger and bumper positions */
-.ds4 .triggers { width:204px;height:92px;top:13px;left:20px;position:absolute;background-repeat:no-repeat; }
-.ds4 .trigger { width:241px;height:114px;background:url("https://i.imgur.com/B9Zb5Vh.png") no-repeat; }
-.ds4 .trigger.left { float:left;top:42px;left:22px;background-position-x:120px;position:absolute; }
-.ds4 .trigger.right { float:right;width:241px;height:114px;top:42px;left:746px;background-position-x:-120px;position:absolute; }
-.ds4 .bumper { width:208px;height:333px;left:155px;top:179px;background:url("https://i.imgur.com/Jr3p6pN.png") no-repeat;opacity:0;position:absolute; }
-.ds4 .bumper.pressed { opacity:1;filter:drop-shadow(0 0 8px #ff1734); }
-.ds4 .bumper.right { transform:rotateY(180deg);float:left;left:686px; }
-.ds4 .bumper.left { float:right; }
-
-/* Share / Options */
-.ds4 .back,.ds4 .start { background:url("https://i.imgur.com/9x5COl2.png") no-repeat;width:34px;height:51px; }
-.ds4 .back.pressed,.ds4 .start.pressed { top:-15px;opacity:1;filter:drop-shadow(0 0 8px #ff1734); }
-.ds4 .back { position:absolute;left:-10px;float:left;width:38px;height:55px;opacity:0; }
-.ds4 .start { transform:rotate(24deg);position:absolute;left:443px;float:right;width:38px;height:55px;opacity:0; }
-
-/* Face buttons */
-.ds4 .abxy,.ds4 .button { position:absolute;background-repeat:no-repeat; }
-.ds4 .button.pressed { background:url("https://i.imgur.com/OOB8Hkv.png") no-repeat;height:211px;width:211px;top:260px;left:722px;background-position-y:0;margin-top:0;filter:drop-shadow(0 0 9px #ff1734); }
-.ds4 .a.pressed { clip:rect(0px,144px,70px,0px);background-position-y:-143px;top:403px;background-repeat:no-repeat; }
-.ds4 .b.pressed { clip:rect(0px,72px,140px,0px);background-position-x:-144px;left:866px;background-repeat:no-repeat; }
-.ds4 .x.pressed { clip:rect(0px,72px,140px,0px);background-repeat:no-repeat; }
-.ds4 .y.pressed { clip:rect(0px,144px,70px,0px);background-repeat:no-repeat; }
-
-/* Analog sticks: clean red rings, no square frames */
-.ds4 .sticks { position:absolute;width:364px;height:100px;top:438px;left:321px;background-repeat:no-repeat; }
-.ds4 .stick { position:absolute;background:url("https://i.imgur.com/njYQOm5.png") no-repeat;height:116px;width:116px;border:2px solid rgba(255,25,48,.9);border-radius:50%;box-shadow:0 0 8px rgba(255,0,28,.48),inset 0 0 7px rgba(255,0,28,.24);box-sizing:border-box; }
-.ds4 .stick.pressed.left,.ds4 .stick.pressed.right { background-position-x:-118px;filter:drop-shadow(0 0 8px #ff1734); }
-.ds4 .stick.left { top:2px;left:-9px; }
-.ds4 .stick.right { top:2px;left:301px; }
-
-/* Center button and directional pad */
-.ds4 .meta { width:153px;height:85px;position:absolute;left:489px;top:462px; }
-.ds4 .meta.pressed { background:url("https://i.imgur.com/xWViK7w.png") no-repeat;filter:drop-shadow(0 0 8px #ff1734); }
-.ds4 .dpad { height:624px;width:840px;background-repeat:no-repeat; }
-.ds4 .face { background:url("https://i.imgur.com/Bwrx7hw.png");position:absolute;top:337px;left:140px; }
-.ds4 .face.right.pressed { transform:rotate(180deg);top:337px;left:235px;width:71px;height:58px;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #ff1734); }
-.ds4 .face.left.pressed { transform:rotate(0deg);top:337px;left:140px;width:71px;height:58px;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #ff1734); }
-.ds4 .face.up.pressed { transform:rotate(90deg);top:289px;left:187px;width:71px;height:58px;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #ff1734); }
-.ds4 .face.down.pressed { transform:rotate(-90deg);top:385px;left:187px;width:71px;height:58px;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #ff1734); }
-
-/* Touchpad and center dragon emblem */
-.ds4 .touchpad { position:absolute;top:212px;left:322px;height:200px;width:407px;background:url("https://i.imgur.com/idiWEE8.png") no-repeat; }
 .ds4 .touchpad::after {
-  content:"";
-  position:absolute;
-  width:112px;height:112px;
-  left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M59 7 82 22 73 39 103 31 88 53 103 67 82 76 64 111 49 87 29 96 35 73 14 59 38 49 34 29 51 39Z' fill='%23090a0d' stroke='%23ff233b' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M42 54 56 45 67 48 78 37 74 57 88 64 72 69 65 88 54 72 39 77 48 64Z' fill='%23ff233b'/%3E%3Cpath d='M49 40 56 23 66 36 81 20 73 43 60 51Z' fill='%23d7d9de' stroke='%23090a0d' stroke-width='2'/%3E%3Cpath d='M50 72 62 82 70 72 66 94 58 105 50 88Z' fill='%23ff233b'/%3E%3C/svg%3E") center/contain no-repeat;
-  filter:drop-shadow(0 0 7px rgba(255,0,32,.8));
+  content: "";
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 5 77 23 103 18 88 43 108 57 84 70 76 99 59 83 39 111 35 81 12 70 33 53 24 31 48 36Z' fill='%23090a0d' stroke='%23ff263f' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M35 54 51 39 69 44 87 30 77 53 94 63 72 71 61 91 51 72 31 79 44 62Z' fill='%23ff263f'/%3E%3Cpath d='M48 38 55 18 67 34 83 20 73 43 58 51Z' fill='%23e8e9ed' stroke='%23090a0d' stroke-width='2'/%3E%3Cpath d='M51 72 63 81 73 69 68 94 59 106 51 88Z' fill='%23ff263f'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter: drop-shadow(0 0 7px rgba(255,0,35,.9));
 }
-.ds4 .touchpad.pressed { background:url("https://i.imgur.com/0mSDfEP.png") no-repeat; }
-
-/* Red blade-like accents on both grips */
-.controller.ds4::before,.controller.ds4::after {
-  content:"";
-  position:absolute;
-  top:330px;
-  width:190px;height:330px;
-  z-index:3;
-  pointer-events:none;
-  opacity:.95;
-  background:linear-gradient(135deg,transparent 0 43%,rgba(90,0,12,.92) 44%,#ff263f 47%,#c90020 50%,rgba(255,20,45,.75) 52%,transparent 55% 100%);
-  filter:drop-shadow(0 0 7px rgba(255,0,28,.85));
-  clip-path:polygon(0 100%,14% 70%,62% 0,100% 0,57% 72%,35% 100%);
-}
-.controller.ds4::before { left:70px; }
-.controller.ds4::after { right:70px;transform:scaleX(-1); }
-
-/* Fine red trim below the touchpad */
 .ds4 .touchpad::before {
-  content:"";
-  position:absolute;
-  left:5%;right:5%;bottom:-3px;height:2px;
-  pointer-events:none;
-  background:linear-gradient(90deg,transparent,#ff1734 18%,#ff3448 50%,#ff1734 82%,transparent);
-  box-shadow:0 0 8px rgba(255,0,30,.9);
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -3px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff263f, #ff8791, #ff263f, transparent);
+  box-shadow: 0 0 7px rgba(255,0,35,.8);
+  pointer-events: none;
 }
 
-/* Static styling; no animation */
-.edit *, .edit *::before, .edit *::after { transition:none !important;animation:none !important; }
+/* Round red halos around both analog sticks — no square outlines. */
+.ds4 .sticks .stick {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255,30,55,.88),
+              0 0 12px rgba(255,0,35,.65),
+              inset 0 0 8px rgba(255,0,35,.28);
+}
+.ds4 .sticks .stick.pressed {
+  filter: brightness(1.45) drop-shadow(0 0 8px #ff1734);
+}
+
+/* Red response for face buttons, D-pad, bumpers and triggers. */
+.ds4 .dpad .face.pressed,
+.ds4 .abxy .button.pressed,
+.ds4 .arrows .back.pressed,
+.ds4 .arrows .start.pressed,
+.ds4 .bumpers .bumper.pressed,
+.ds4 .triggers .trigger-button.pressed,
+.ds4 .meta.pressed {
+  background: #ff263f;
+  filter: drop-shadow(0 0 6px rgba(255,0,35,.8));
+}
+
+/* Keep the overlay transparent and motion-free. */
+body { background: transparent !important; }
